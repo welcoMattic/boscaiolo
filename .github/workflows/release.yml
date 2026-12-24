@@ -63,7 +63,7 @@ jobs:
           Copy-Item target/${{ matrix.target }}/release/boscaiolo.exe, README.md, LICENSE $name
           Compress-Archive -Path $name -DestinationPath "$name.zip"
           $hash = (Get-FileHash "$name.zip" -Algorithm SHA256).Hash.ToLower()
-          "$hash  $name.zip" | Out-File -Encoding ascii -NoNewline "$name.zip.sha256"
+          "$hash  $name.zip" | Out-File -Encoding ascii "$name.zip.sha256"
 
       - uses: actions/upload-artifact@v4
         with:
@@ -84,7 +84,9 @@ jobs:
 
       - name: Checksums and Homebrew formula
         run: |
-          cat dist/*.sha256 > dist/SHA256SUMS
+          # One "<hash>  <file>" line per archive, whatever line ending each file has.
+          for f in dist/*.sha256; do tr -d '\r' < "$f"; echo; done | grep . > dist/SHA256SUMS
+          cat dist/SHA256SUMS
           scripts/homebrew-formula.sh "${GITHUB_REF_NAME#v}" dist/SHA256SUMS > dist/boscaiolo.rb
 
       - uses: softprops/action-gh-release@v2
