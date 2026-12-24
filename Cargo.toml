@@ -1,0 +1,50 @@
+[package]
+name = "boscaiolo"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Overview of every git worktree on this machine"
+license = "MIT"
+repository = "https://github.com/welcoMattic/boscaiolo"
+homepage = "https://github.com/welcoMattic/boscaiolo"
+readme = "README.md"
+keywords = ["git", "worktree", "tui", "cli"]
+categories = ["command-line-utilities", "development-tools"]
+exclude = ["/assets/logo-preview.png", "/.github", "/scripts"]
+
+[dependencies]
+anyhow = "1.0.105"
+clap = { version = "4.6.10", features = ["derive"] }
+dunce = "1.0.5"
+ratatui = "0.30.2"
+rayon = "1.12.0"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+toml = "1.2.3"
+
+[dev-dependencies]
+tempfile = "3.27.0"
+
+[lints.rust]
+unsafe_code = "forbid"
+unused_qualifications = "warn"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+# Panic paths: none allowed outside tests (see clippy.toml).
+indexing_slicing = "warn"
+unwrap_used = "warn"
+expect_used = "warn"
+panic = "warn"
+todo = "warn"
+dbg_macro = "warn"
+cast_possible_truncation = "warn"
+# Noise for a binary crate.
+missing_errors_doc = "allow"
+must_use_candidate = "allow"
+struct_excessive_bools = "allow"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
