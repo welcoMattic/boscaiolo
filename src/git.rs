@@ -284,8 +284,8 @@ mod tests {
 
     #[test]
     fn ignores_garbage() {
-        assert!(parse_worktree_list(b"").is_empty());
-        assert!(parse_worktree_list(b"HEAD abc\0branch x\0\0").is_empty());
+        assert_eq!(parse_worktree_list(b""), []);
+        assert_eq!(parse_worktree_list(b"HEAD abc\0branch x\0\0"), []);
         assert_eq!(parse_status(b"\0\0nonsense\0"), Status::default());
         let st = parse_status(b"# branch.ab +x -y\0");
         assert_eq!((st.ahead, st.behind), (0, 0));

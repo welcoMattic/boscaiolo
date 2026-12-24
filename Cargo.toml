@@ -6,7 +6,6 @@ rust-version = "1.88"
 description = "Overview of every git worktree on this machine"
 license = "MIT"
 repository = "https://github.com/welcoMattic/boscaiolo"
-homepage = "https://github.com/welcoMattic/boscaiolo"
 readme = "README.md"
 keywords = ["git", "worktree", "tui", "cli"]
 categories = ["command-line-utilities", "development-tools"]

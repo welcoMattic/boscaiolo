@@ -1988,7 +1988,7 @@ mod tests {
         key(&mut a, KeyCode::End);
         key(&mut a, KeyCode::Char('d'));
         key(&mut a, KeyCode::Esc);
-        assert!(a.filter.is_empty());
+        assert_eq!(a.filter, "");
     }
 
     #[test]
